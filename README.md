@@ -5,3 +5,5 @@ Dashboard : https://github.com/ganeshlali2006-ui/Employee-Management-System/blob
 Employees : https://github.com/ganeshlali2006-ui/Employee-Management-System/blob/main/employee-management-system-with-frontend/images/image2.png
 
 Report1 : https://github.com/ganeshlali2006-ui/Employee-Management-System/blob/main/employee-management-system-with-frontend/images/Image3.png
+
+Report2 : https://github.com/ganeshlali2006-ui/Employee-Management-System/blob/main/employee-management-system-with-frontend/images/Image4.png
