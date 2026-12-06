@@ -1,231 +1,442 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Employee Management System</title>
+
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23064E3B'/%3E%3Cpath d='M9 16.5l5 5 9-10' stroke='%23F8E7C9' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
     <link href="css/style.css" rel="stylesheet">
+
 </head>
+
 <body>
+
 <a class="skip-link" href="#main">Skip to content</a>
 
 <div class="app">
+
     <aside class="sidebar" id="sidebar" aria-label="Primary">
+
         <div class="brand">
+
             <span class="brand-mark" aria-hidden="true"><i class="bi bi-people-fill"></i></span>
+
             <span class="brand-text"><strong>Employee</strong><small>Management System</small></span>
+
         </div>
+
         <nav class="side-nav">
+
             <a href="#/dashboard" data-view="dashboard"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>Dashboard</a>
+
             <a href="#/employees" data-view="employees"><i class="bi bi-person-lines-fill" aria-hidden="true"></i>Employees</a>
+
             <a href="#/reports" data-view="reports"><i class="bi bi-bar-chart-line-fill" aria-hidden="true"></i>Reports</a>
+
         </nav>
+
         <p class="api-status" id="apiStatus" role="status"><span class="dot"></span><span id="apiStatusText">Connecting to server</span></p>
+
     </aside>
+
     <div class="scrim" id="scrim"></div>
 
     <div class="main">
+
         <header class="topbar">
+
             <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><i class="bi bi-list"></i></button>
+
             <div class="titles">
+
                 <h1 id="pageTitle">Dashboard</h1>
+
                 <p id="pageSub">Live overview of your workforce</p>
+
             </div>
+
             <div class="topbar-right">
+
                 <span class="today" id="todayLabel"></span>
+
                 <div class="profile"><span class="avatar" aria-hidden="true">A</span><span class="profile-name">Administrator</span></div>
+
             </div>
+
         </header>
 
         <main id="main" tabindex="-1">
+
             <!-- DASHBOARD -->
+
             <section id="view-dashboard" class="view" aria-label="Dashboard">
+
                 <div id="dashAlert"></div>
+
                 <div class="bento">
+
                     <article class="tile tile-hero">
+
                         <h2 class="tile-label">Total employees</h2>
+
                         <p class="stat-xl" id="statTotal">–</p>
+
                         <p class="tile-note" id="statTotalNote">Loading records</p>
+
                         <button type="button" class="btn btn-champagne mt-auto" data-action="add"><i class="bi bi-plus-lg me-2"></i>Add employee</button>
+
                     </article>
+
                     <article class="tile tile-champagne s4">
+
                         <h2 class="tile-label">Average salary</h2>
+
                         <p class="stat-lg" id="statAvg">–</p>
+
                         <p class="tile-note" id="statAvgNote"></p>
+
                     </article>
+
                     <article class="tile s2">
+
                         <h2 class="tile-label">Male</h2>
+
                         <p class="stat-lg" id="statMale">–</p>
+
                         <p class="tile-note" id="statMalePct"></p>
+
                     </article>
+
                     <article class="tile s2">
+
                         <h2 class="tile-label">Female</h2>
+
                         <p class="stat-lg" id="statFemale">–</p>
+
                         <p class="tile-note" id="statFemalePct"></p>
+
                     </article>
+
                     <article class="tile s4">
+
                         <h2 class="tile-title">Gender split</h2>
+
                         <div id="genderSplit"></div>
+
                     </article>
+
                     <article class="tile s4">
+
                         <h2 class="tile-title">Length of service</h2>
+
                         <div id="tenureBars"></div>
+
                     </article>
+
                     <article class="tile s8">
+
                         <div class="tile-head">
+
                             <h2 class="tile-title">Recently added</h2>
+
                             <a href="#/employees" class="link-quiet">View all employees</a>
+
                         </div>
+
                         <ul class="recent-list" id="recentList"></ul>
+
                     </article>
+
                     <article class="tile tile-glass s4">
+
                         <h2 class="tile-title">Quick actions</h2>
+
                         <div class="glass-actions">
+
                             <button type="button" class="glass-btn" data-action="add"><i class="bi bi-person-plus-fill"></i>Add an employee</button>
+
                             <a class="glass-btn" href="#/employees"><i class="bi bi-search"></i>Find an employee</a>
+
                             <a class="glass-btn" href="#/reports"><i class="bi bi-file-earmark-bar-graph-fill"></i>Run a report</a>
+
                         </div>
+
                     </article>
+
                 </div>
+
             </section>
 
             <!-- EMPLOYEES -->
+
             <section id="view-employees" class="view" aria-label="Employees" hidden>
+
                 <div class="panel">
+
                     <div class="panel-head">
+
                         <div class="search">
+
                             <i class="bi bi-search" aria-hidden="true"></i>
+
                             <input type="search" id="empSearch" placeholder="Search by name, number or gender" aria-label="Search employees" autocomplete="off">
+
                         </div>
+
                         <span class="muted" id="empCount" aria-live="polite"></span>
+
                         <button type="button" class="btn btn-emerald ms-auto" data-action="add"><i class="bi bi-plus-lg me-2"></i>Add employee</button>
+
                     </div>
+
                     <div class="table-responsive">
+
                         <table class="table data-table" id="empTable">
+
                             <thead>
+
                                 <tr>
+
                                     <th scope="col">Emp no</th>
+
                                     <th scope="col">Name</th>
+
                                     <th scope="col">Date of joining</th>
+
                                     <th scope="col">Gender</th>
+
                                     <th scope="col" class="text-end">Basic salary</th>
+
                                     <th scope="col" class="text-end">Actions</th>
+
                                 </tr>
+
                             </thead>
+
                             <tbody id="empBody"></tbody>
+
                         </table>
+
                     </div>
+
                     <div id="empState"></div>
+
                     <div class="panel-foot" id="empPager" hidden></div>
+
                 </div>
+
             </section>
 
             <!-- REPORTS -->
+
             <section id="view-reports" class="view" aria-label="Reports" hidden>
+
                 <div class="report-tabs" id="reportTabs" role="tablist" aria-label="Choose a report"></div>
+
                 <div class="panel" id="reportPanel" role="tabpanel">
+
                     <div class="report-form-wrap" id="reportFormWrap"></div>
+
                     <div id="reportResults" aria-live="polite"></div>
+
                 </div>
+
             </section>
+
         </main>
+
     </div>
+
 </div>
 
 <!-- Add / edit -->
+
 <div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formTitle" aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered">
+
         <div class="modal-content">
+
             <form id="empForm" novalidate>
+
                 <div class="modal-header">
+
                     <h2 class="modal-title" id="formTitle">Add employee</h2>
+
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
                 </div>
+
                 <div class="modal-body">
+
                     <div class="alert alert-danger d-none" id="formAlert" role="alert"></div>
+
                     <div class="mb-3">
+
                         <label for="fName" class="form-label">Employee name</label>
+
                         <input type="text" id="fName" name="empName" class="form-control" maxlength="100" autocomplete="off" placeholder="e.g. Rahul Sharma">
+
                         <div class="invalid-feedback"></div>
+
                     </div>
+
                     <div class="row g-3">
+
                         <div class="col-sm-6">
+
                             <label for="fDoj" class="form-label">Date of joining</label>
+
                             <input type="date" id="fDoj" name="doj" class="form-control">
+
                             <div class="invalid-feedback"></div>
+
                         </div>
+
                         <div class="col-sm-6">
-                            <label for="fGender" class="form-label">Gender</label>
-                            <select id="fGender" name="gender" class="form-select">
-                                <option value="">Select gender</option>
-                                <option>Male</option>
-                                <option>Female</option>
-                                <option>Other</option>
-                            </select>
-                            <div class="invalid-feedback"></div>
-                        </div>
-                        <div class="col-12">
-                            <label for="fSalary" class="form-label">Basic salary</label>
-                            <div class="input-group has-validation">
-                                <span class="input-group-text">₹</span>
-                                <input type="number" id="fSalary" name="bsalary" class="form-control" step="0.01" min="0" inputmode="decimal" placeholder="55000.00">
-                                <div class="invalid-feedback"></div>
+
+                            <label class="form-label d-block">Gender</label>
+                            <div id="fGender" class="d-flex flex-wrap gap-3" role="radiogroup" aria-label="Gender">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" id="genderMale" name="gender" value="Male">
+                                    <label class="form-check-label" for="genderMale">Male</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" id="genderFemale" name="gender" value="Female">
+                                    <label class="form-check-label" for="genderFemale">Female</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" id="genderOther" name="gender" value="Other">
+                                    <label class="form-check-label" for="genderOther">Other</label>
+                                </div>
                             </div>
+                            <div class="invalid-feedback" id="genderFeedback"></div>
+
                         </div>
+
+                        <div class="col-12">
+
+                            <label for="fSalary" class="form-label">Basic salary</label>
+
+                            <div class="input-group has-validation">
+
+                                <span class="input-group-text">₹</span>
+
+                                <input type="number" id="fSalary" name="bsalary" class="form-control" step="0.01" min="0" inputmode="decimal" placeholder="55000.00">
+
+                                <div class="invalid-feedback"></div>
+
+                            </div>
+
+                        </div>
+
                     </div>
+
                 </div>
+
                 <div class="modal-footer">
+
                     <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
+
                     <button type="submit" class="btn btn-emerald" id="formSubmit">Add employee</button>
+
                 </div>
+
             </form>
+
         </div>
+
     </div>
+
 </div>
 
 <!-- View -->
+
 <div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewTitle" aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered">
+
         <div class="modal-content">
+
             <div class="modal-header">
+
                 <h2 class="modal-title" id="viewTitle">Employee details</h2>
+
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
             </div>
+
             <div class="modal-body" id="viewBody"></div>
+
             <div class="modal-footer">
+
                 <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Close</button>
+
                 <button type="button" class="btn btn-emerald" id="viewEdit" disabled>Edit employee</button>
+
             </div>
+
         </div>
+
     </div>
+
 </div>
 
 <!-- Delete confirmation -->
+
 <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered modal-sm">
+
         <div class="modal-content">
+
             <div class="modal-body text-center pt-4">
+
                 <span class="confirm-icon" aria-hidden="true"><i class="bi bi-trash3-fill"></i></span>
+
                 <h2 class="modal-title fs-5 mt-3" id="confirmTitle">Delete this employee?</h2>
+
                 <p class="muted mb-0 mt-2" id="confirmText"></p>
+
             </div>
+
             <div class="modal-footer justify-content-center border-0 pt-0 pb-4">
+
                 <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
+
                 <button type="button" class="btn btn-danger-x" id="confirmDelete">Delete employee</button>
+
             </div>
+
         </div>
+
     </div>
+
 </div>
 
 <div class="toast-stack" id="toasts" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 <script src="js/app.js"></script>
+
 </body>
+
 </html>
