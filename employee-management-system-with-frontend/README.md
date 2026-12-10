@@ -81,3 +81,176 @@ Single-page UI served by Spring Boot from `src/main/resources/static/` (Bootstra
 - `#/reports`: name prefix, experience and minimum salary reports
 
 Open http://localhost:8080/ after starting the application. Amounts are shown in INR; change the `currency` option of `money` at the top of `js/app.js` to use another currency.
+
+
+
+## Key Features
+
+### 1. Employee Management
+- Add new employee records.
+- View all registered employees.
+- Update existing employee information.
+- Delete employee records.
+- View complete employee details.
+- Automatic employee ID generation.
+
+### 2. Employee Information
+Each employee record contains:
+- Employee Number (Auto-generated)
+- Employee Name
+- Date of Joining
+- Gender
+- Basic Salary
+
+### 3. Form Validation
+- Employee names accept only English letters and spaces.
+- Numbers and special characters are automatically blocked while typing.
+- Gender selection is provided through radio buttons.
+- Salary must be greater than zero.
+- Future joining dates are not allowed.
+- Required fields are validated before submission.
+- Appropriate success and error messages are displayed.
+
+### 4. Dashboard
+The dashboard provides an overview of employee information, including:
+- Total number of employees.
+- Employee statistics.
+- Gender distribution.
+- Recent employee records.
+- Employee service information.
+
+### 5. Reports
+The system provides employee reports based on:
+- Employee name prefix.
+- Years of experience.
+- Minimum salary.
+
+## Backend Architecture
+
+The project follows a layered architecture to maintain separation of concerns and make the application easier to maintain.
+
+| Layer | Responsibility |
+|---|---|
+| Controller | Handles HTTP requests and API operations. |
+| Service | Contains business logic and application operations. |
+| Repository | Communicates with the MySQL database using Spring Data JPA. |
+| Entity | Represents employee data and database table structure. |
+| Exception | Handles application errors and exceptions. |
+
+**Request Flow:**
+
+`Frontend → Controller → Service → Repository → MySQL Database`
+
+## REST API Endpoints
+
+The application provides REST APIs for employee management.
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/employees` | Retrieve all employees |
+| GET | `/api/v1/employees/{id}` | Retrieve employee by ID |
+| POST | `/api/v1/employees` | Add a new employee |
+| PUT | `/api/v1/employees/{id}` | Update employee details |
+| DELETE | `/api/v1/employees/{id}` | Delete an employee |
+
+These APIs can be tested using Postman.
+
+## Database Management
+
+- MySQL 8.0 is used as the relational database.
+- Spring Data JPA handles database operations.
+- Hibernate manages entity mapping.
+- Employee records are stored in the `employee` table.
+- The employee number is automatically generated.
+- Database schema updates are managed through Hibernate configuration.
+
+## Exception Handling
+
+The application includes centralized exception handling to manage errors consistently.
+
+- Handles employee records that do not exist.
+- Provides meaningful error responses.
+- Handles invalid input and validation errors.
+- Prevents unexpected application errors from being displayed as normal responses.
+
+## Frontend Technologies
+
+The frontend is developed using:
+
+- **HTML5:** Structures the application pages.
+- **CSS3:** Provides styling and layout.
+- **Bootstrap 5:** Creates a responsive user interface.
+- **Vanilla JavaScript:** Handles frontend interactions and API communication.
+- **Bootstrap Icons:** Provides interface icons.
+
+The frontend communicates with the Spring Boot backend using JavaScript Fetch API.
+
+## Deployment
+
+The application is deployed using Railway.
+
+**Deployment Architecture:**
+
+`GitHub Repository → Railway → Spring Boot Application → MySQL Database`
+
+Deployment details:
+- Source Code Management: GitHub
+- Hosting Platform: Railway
+- Backend: Spring Boot
+- Database: Railway MySQL
+- Java Runtime: Java 21
+- Deployment: Automatic deployment from the GitHub `main` branch.
+
+The application is accessible through the following live URL:
+
+https://employee-management-system-production-108e12fb.up.railway.app/
+
+## Testing
+
+The application was tested using the following methods:
+
+- Postman for REST API testing.
+- Browser testing for frontend functionality.
+- MySQL for verifying database records.
+- Manual testing of Add, View, Update and Delete operations.
+- Form validation testing.
+- Live deployment testing through Railway.
+
+## Future Enhancements
+
+The following features can be considered for future development:
+
+- User authentication and authorization.
+- Admin and employee login.
+- Role-based access control.
+- Employee profile image upload.
+- Export employee reports to PDF and Excel.
+- Advanced employee search and filtering.
+- Improved security and audit logging.
+
+## Learning Outcomes
+
+Through this project, the following concepts were implemented and explored:
+
+- Developing REST APIs using Spring Boot.
+- Implementing CRUD operations.
+- Connecting Spring Boot applications with MySQL.
+- Understanding layered architecture.
+- Using Spring Data JPA and Hibernate.
+- Developing frontend interfaces using HTML, CSS and JavaScript.
+- Connecting frontend applications with backend REST APIs.
+- Testing APIs using Postman.
+- Managing source code using Git and GitHub.
+- Deploying a Spring Boot application using Railway.
+
+## Author
+
+**Ganesh S Lali**
+
+Computer Science and Engineering
+
+Alva's Institute of Engineering and Technology (AIET)
+
+GitHub: https://github.com/ganeshlali2006-ui
+
+LinkedIn: https://www.linkedin.com/in/ganeshslali
