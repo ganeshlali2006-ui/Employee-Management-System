@@ -254,43 +254,14 @@ Alva's Institute of Engineering and Technology (AIET)
 GitHub: https://github.com/ganeshlali2006-ui
 
 LinkedIn: https://www.linkedin.com/in/ganeshslali
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <img width="1880" height="1101" alt="Image1" src="https://github.com/user-attachments/assets/d8d4b73c-a1a8-457f-a24e-e45a939fa3f2" />
 <img width="1917" height="1096" alt="Image4" src="https://github.com/user-attachments/assets/8228f5b5-02b4-4028-8d9a-3b90fe76ced8" />
 <img width="1917" height="1097" alt="Image3" src="https://github.com/user-attachments/assets/6d994525-eca3-49bf-8ffd-d44c14620ed9" />
 <img width="1917" height="1095" alt="image2" src="https://github.com/user-attachments/assets/b5d531e5-dd21-418e-8368-a73ea6f31e26" />
 <img width="1880" height="1101" alt="Image1" src="https://github.com/user-attachments/assets/d3e0e17d-f06a-411a-bf9c-6ec017e35206" />
+
+
+
+
 
 
